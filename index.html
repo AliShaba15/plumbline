@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumbline</title>
+<link rel="icon" href="icon-32.png">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav role="tablist" aria-label="Tools">
+  <button role="tab" id="tab-trace" aria-controls="trace" aria-selected="true">Trace</button>
+  <button role="tab" id="tab-check" aria-controls="check" aria-selected="false" tabindex="-1">Check</button>
+  <button role="tab" id="tab-compare" aria-controls="compare" aria-selected="false" tabindex="-1">Compare</button>
+</nav>
+<p id="status" role="status" hidden></p>
+
+<main id="trace" role="tabpanel" aria-labelledby="tab-trace">
+  <div class="bar">
+    <button id="go" class="primary">Trace selected cell</button>
+    <button id="back" disabled>Back</button>
+    <button id="home" disabled>Start</button>
+  </div>
+  <label class="opt"><input type="checkbox" id="follow"> Follow my selection</label>
+  <section id="head" hidden>
+    <div class="where"><b id="cell"></b><span id="total"></span></div>
+    <code id="formula"></code>
+    <p id="warn" hidden></p>
+  </section>
+  <div id="tree" role="tree" tabindex="0" aria-label="Formula parts"><p class="empty">Select a cell with a formula, then trace it. You'll see each part of the formula with its value.</p></div>
+  <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>→</kbd><kbd>←</kbd> open, close <kbd>Space</kbd> show in sheet <kbd>Enter</kbd> trace it <kbd>⌫</kbd> back</p>
+</main>
+
+<main id="check" role="tabpanel" aria-labelledby="tab-check" hidden>
+  <div class="bar"><button id="check-sheet" class="primary">Check this sheet</button><button id="check-all">Check whole workbook</button></div>
+  <label class="field">Numbers that are fine to type in formulas<input id="ignore" value="0, 1, 12, 100, 365, 1000" autocomplete="off"></label>
+  <div id="check-filters" class="chips"></div>
+  <div id="check-out"><p class="empty">Finds errors, numbers typed into formulas, and cells that break the pattern of their row.</p></div>
+</main>
+
+<main id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+  <label class="field">Older version<input type="file" id="old" accept=".xlsx,.xlsm"></label>
+  <label class="field">Newer version<select id="newer"><option value="open">The workbook that's open now</option><option value="file">Another file</option></select></label>
+  <label class="field" id="new-wrap" hidden>Newer file<input type="file" id="new" accept=".xlsx,.xlsm"></label>
+  <div class="bar"><button id="run" class="primary">Compare versions</button></div>
+  <div id="cmp-filters" class="chips"></div>
+  <div id="cmp-out"><p class="empty">Lists changed formulas, inputs, rows and sheets. Inserted or deleted rows don't show up as changes to everything below them. Files are read on this computer only.</p></div>
+</main>
+<script src="jszip.min.js"></script><script src="core.js"></script><script src="host.js"></script><script src="app.js"></script>
+</body>
+</html>

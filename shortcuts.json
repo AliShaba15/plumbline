@@ -1,0 +1,10 @@
+{
+  "actions": [
+    { "id": "PlumbTrace", "type": "ExecuteFunction", "name": "Trace the selected cell" },
+    { "id": "PlumbBack", "type": "ExecuteFunction", "name": "Back to the previous traced cell" }
+  ],
+  "shortcuts": [
+    { "action": "PlumbTrace", "key": { "default": "Ctrl+Shift+Alt+T" } },
+    { "action": "PlumbBack", "key": { "default": "Ctrl+Shift+Alt+B" } }
+  ]
+}
